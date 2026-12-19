@@ -16,7 +16,7 @@ sub import {
     my $class   = shift;
     @_ or return;       # Ignore 'use enum;'
     my $pkg     = caller() . '::';
-    my $prefix  = '';   # default no prefix 
+    my $prefix  = '';   # default no prefix
     my $index   = 0;    # default start index
     my $mode    = ENUM; # default to enum
 
@@ -24,7 +24,7 @@ sub import {
     ## pieces.
     foreach (@_) {
         ## Plain tag is most common case
-        if (/^$Ident$/o) {
+        if ("$prefix$_" =~ /^$Ident$/o) {
             my $n = $index;
 
             if ($mode == ENUM) {
